@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Listing Page</title>
+  <!-- React and Babel CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .filter-buttons button {
+      margin: 5px;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+    .product {
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const products = [
+      { name: "Notebook", price: 120, category: "Stationery" },
+      { name: "Backpack", price: 850, category: "Bags" },
+      { name: "Pen", price: 20, category: "Stationery" },
+      { name: "Laptop", price: 55000, category: "Electronics" },
+      { name: "Mouse", price: 700, category: "Electronics" },
+      { name: "Tote Bag", price: 300, category: "Bags" }
+    ];
+
+    const categories = ["All", "Stationery", "Bags", "Electronics"];
+
+    function App() {
+      const [selectedCategory, setSelectedCategory] = React.useState("All");
+
+      const filteredProducts = selectedCategory === "All"
+        ? products
+        : products.filter(p => p.category === selectedCategory);
+
+      return (
+        <div>
+          <h1>Product Listing</h1>
+          <div className="filter-buttons">
+            {categories.map(cat => (
+              <button key={cat} onClick={() => setSelectedCategory(cat)}>
+                {cat}
+              </button>
+            ))}
+          </div>
+          <div>
+            {filteredProducts.map((product, index) => (
+              <div key={index} className="product">
+                <h3>{product.name}</h3>
+                <p>Price: ₹{product.price}</p>
+                <p>Category: {product.category}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
+
